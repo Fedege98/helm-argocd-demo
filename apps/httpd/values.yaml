@@ -1,0 +1,4 @@
+replicas: 1
+image:
+  repository: httpd
+  tag: "2.4"
