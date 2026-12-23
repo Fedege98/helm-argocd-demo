@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cert-manager
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://charts.jetstack.io
+      chart: cert-manager
+      targetRevision: v1.21.3    # la versione letta da helm list
+      helm:
+        valueFiles:
+          - $values/apps/certmanager/values.yaml
+    - repoURL: https://github.com/Fedege98/helm-argocd-demo.git
+      targetRevision: main
+      ref: values               # è il nome richiamato da $values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cert-manager
+  syncPolicy:
+    syncOptions:
+      - ServerSideApply=true

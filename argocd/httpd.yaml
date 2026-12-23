@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: httpd                 # il nome dell'Application già esistente
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Fedege98/helm-argocd-demo.git
+    targetRevision: main
+    path: apps/httpd
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: httpd

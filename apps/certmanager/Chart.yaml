@@ -1,0 +1,7 @@
+apiVersion: v2
+name: certmanager
+version: 0.1.0
+dependencies:
+  - name: cert-manager
+    version: v1.21.3          # la versione letta da helm list
+    repository: https://charts.jetstack.io
